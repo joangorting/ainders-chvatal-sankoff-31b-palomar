@@ -1,0 +1,249 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "ChvatalSankoff31b: Machine-Checked Upper Bound 83/120 on the Four-Letter Chvatal-Sankoff Constant"
+  description: >-
+    Self-contained, independently written Lean 4.36.0 and Mathlib v4.36.0 formalization by
+    Anders Houlberg proving Fekete convergence (tendsto_chvatalSankoff4), the asymptotic
+    upper bound chvatalSankoff4 <= 83/120 (0.691666... < 0.708236), and the uniform
+    finite-n upper bound expectedLCS4 n <= (83/120) * n for all n >= 1 for the four-letter
+    (DNA) Chvatal-Sankoff constant C_31b (teorth/optimizationproblems constant 31b).
+    Formalizes from first principles the snoc LCS dynamic-programming recurrence,
+    0^4-prefix padding, Fekete's superadditive limit theorem, the S_4-equivariant reduced
+    single-step mask-closed automaton S**^{red}_{4,3} (adapting Kirschenman, Sonny, and
+    Frazier's leading-1s dead-letter boundary quotient), a
+    direct covering invariant with leading-1s dead-letter slots and DOWN-phase mask
+    absorption, deterministic (j, p) hint-table prefix replay, k-step Collatz-Wielandt
+    weighted path bounds, and a pure-rational power endgame avoiding Real.log, combined
+    with an independently synthesized 7,054-state / 44,090-edge exact-integer certificate
+    (z = 137/1000, lam = 1756329/10^7, V_min = 57993, V_max = 1000000) verified completely
+    inside Lean's kernel via 256 rfl chunks across 32 shards with zero sorry in Solution,
+    zero native_decide, zero Float, zero set_option overrides, and standard axioms only.
+  authors:
+    - "Anders Houlberg"
+  license: "MIT"
+  responsible_maintainers:
+    - "Anders Houlberg"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.PR"
+  msc2020:
+    - "05A16"
+    - "60C05"
+    - "68R15"
+
+sources:
+  - title: "Optimization Problems: Constant 31b (Chvatal-Sankoff constant for a four-letter alphabet)"
+    authors:
+      - "Terence Tao"
+    id: "https://teorth.github.io/optimizationproblems/constants/31b.html"
+    type: "web post"
+    location: "Description of constant and Known upper bounds table"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Reference entry defining C_31b and recording the standing unstarred upper bound 0.708236 ([D1994]) as well as unrefereed externally-checked bounds down to 0.677442958670554*."
+  - title: "Longest common subsequences of two random sequences"
+    authors:
+      - "Vaclav Chvatal"
+      - "David Sankoff"
+    id: "https://doi.org/10.2307/3212444"
+    type: "article"
+    location: "J. Appl. Probab. 12(2), 1975, pp. 306-315"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Introduced the Chvatal-Sankoff constants and initial upper bounds."
+  - title: "Expected length of longest common subsequences"
+    authors:
+      - "Vladimir Dancik"
+    id: "https://wrap.warwick.ac.uk/id/eprint/107547/1/WRAP_Theses_Dancik_1994.pdf"
+    type: "thesis"
+    location: "Chapter 4, Figure 4.6"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "PhD thesis (University of Warwick, 1994); standing unstarred published upper bound 0.708236."
+  - title: "Improved bounds on the average length of longest common subsequences"
+    authors:
+      - "George S. Lueker"
+    id: "https://doi.org/10.1145/1516512.1516519"
+    type: "article"
+    location: "Section 3.2, J. ACM 56(3), 2009"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Finite-state automaton and Collatz-Wielandt spectral-radius framework for upper bounds on Chvatal-Sankoff constants."
+  - title: "A rigorous upper bound for the four-letter Chvatal-Sankoff constant"
+    authors:
+      - "W. Kirschenman"
+    id: "https://github.com/willk30/optimization-certificates/tree/ab5bedb47f8814abfc041291aa6f8dc27ed3b259/c31b-upper"
+    type: "other"
+    location: "c31b-upper/PROOF.md"
+    license: "MIT"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "Introduced the single-step untruncated mask-closed canonical-backtrack automaton S**_{h_x,h_y} quotiented by S_4 symmetry. Independently written Lean formalization; no code or certificate data copied."
+  - title: "Certified upper bound for the four-letter Chvatal-Sankoff constant (C_31b <= 0.677448147183)"
+    authors:
+      - "Sonny"
+    id: "https://github.com/SonnyChecksIn/chvatal-sankoff-upper-bound-31b/tree/462628e227dba4c6afdfe2eb8bdda51f5884a21a"
+    type: "other"
+    location: "PROOF.md"
+    license: "MIT"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Introduced the bisimulation-reduced, 0^h-prefix-padded automaton S**^{red}_{h_x,h_y}
+      combining Kirschenman's S** construction with Frazier's ([Fra2026]) leading-1s
+      dead-letter boundary quotient technique, 0^h-prefix padding, and DOWN-phase mask
+      absorption. This independently
+      written Lean 4.36.0 formalization adapts the (4,3) instance (7,054 canonical states)
+      with a direct covering invariant, S_4 hint-table replay, pure-rational endgame, and
+      independently synthesized integer witness checked completely inside Lean's kernel
+      (no code or certificate data copied; does not formalize the 626M-state (7,7) witness).
+
+  - title: "Certified lower bounds above 0.8 for the Chvatal-Sankoff constant via a symmetric dynamic-programming automaton"
+    authors:
+      - "Zachary Frazier"
+    id: "https://github.com/zfrzr/chvatal-sankoff/tree/a5133e699ba73fed76d8d934a90968df6fb67a78"
+    type: "other"
+    location: "README.md and Lean 4 formalization"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Introduced the leading-1s dead-letter boundary quotient technique (combined by Sonny
+      [Son2026h] with Kirschenman's S**, 0^h-prefix padding, and DOWN-phase mask absorption),
+      and provides an independent Lean 4 formalization of balanced corner automata lower bounds
+      including a general k-letter soundness theorem. No code copied.
+
+related_formalizations:
+  - id: "https://github.com/zfrzr/chvatal-sankoff/tree/a5133e699ba73fed76d8d934a90968df6fb67a78"
+    relationship: "independent"
+    note: "Prior Lean 4 formalization ([Fra2026], commit a5133e6) proving LCS / Chvatal-Sankoff lower-bound soundness (including a general k-letter soundness theorem) for balanced corner automata. Independent work; no code copied."
+  - id: "https://github.com/avp1598/c31b-chvatal-sankoff-dna/tree/4335cd7dc2c089043637484d4c07cb35d2cdd1a3"
+    relationship: "independent"
+    note: "Prior Lean 4 formalization ([Par2026]) proving Fekete convergence for four-letter LCS and Lueker lower-bound reduction (h=2 kernel-checked; h=10 externally checked). Independent work; no code copied."
+  - id: "https://github.com/avp1598/c31b-kary-chvatal-sankoff/tree/cd229c7cc1075ba4044fb31376f3059a05870fba"
+    relationship: "independent"
+    note: "Prior Lean 4 formalization ([Par2026b]) of general-k Fekete convergence, Lueker lower-bound reduction, and finite-matrix Collatz-Wielandt lemmas (with external M_4/M_5 upper-bound checks for k=5..15). Independent work; no code copied."
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Google Gemini (Antigravity CLI, Neon)"
+        - "claude-opus-5-6"
+      framework: "Antigravity CLI + Claude Code"
+      tool_setup: >-
+        Human-directed, independently written Lean 4.36.0 proof engineering, Perron-Frobenius
+        exact integer Collatz-Wielandt certificate synthesis (external untrusted Python script,
+        not bundled in this Lean package), and 32-shard balanced CertTree verification
+        authored primarily with Google Gemini (Antigravity CLI, Neon), with Phase-1
+        architectural consultation and isolated zero-prior-context hostile audits using
+        claude-opus-5-6 (Claude Code), followed by strict multi-kernel verification
+        (lake --wfail build, leanchecker --fresh, leanexport, nanoda_bin,
+        con-ron --verified --jobs=2, local unsandboxed macOS lake comparator, external
+        Fidelity.lean harness, and 6/6 unconfounded adversarial negative controls).
+  notes: >-
+    Directed and maintained by Anders Houlberg (ORCID 0009-0001-5943-3957,
+    anders@ainders.dk, Ainders Math Lab, Copenhagen), who oversaw problem selection,
+    workflow supervision, theorem statements, provenance documentation, and release review
+    (author oversight is not an independent mathematical peer review). All proof terms are
+    machine-checked by Lean 4.36.0 with zero sorry in Solution, zero
+    native_decide/ofReduceBool/unsafe/partial/extern/Float, zero set_option overrides, and
+    strictly the three standard axioms [propext, Classical.choice, Quot.sound].
+
+status:
+  scope: >-
+    Proves ChvatalSankoff31b.tendsto_chvatalSankoff4 (Fekete limit),
+    ChvatalSankoff31b.chvatalSankoff4_le_83_120 (chvatalSankoff4 <= 83/120), and
+    ChvatalSankoff31b.expectedLCS4_le_83_120 (for all n >= 1, expectedLCS4 n <= (83/120)*n)
+    in Lean 4.36.0 with Mathlib v4.36.0. The only sorry stubs in the repository are the
+    three challenge theorem declarations in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "ChvatalSankoff31b.tendsto_chvatalSankoff4"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "ChvatalSankoff31b.chvatalSankoff4_le_83_120"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "ChvatalSankoff31b.expectedLCS4_le_83_120"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All three definitions in namespace ChvatalSankoff31b (lcsLen, expectedLCS4,
+    chvatalSankoff4) match the canonical definition of the four-letter Chvatal-Sankoff
+    constant C_31b in teorth/optimizationproblems constants/31b.md: lcsLen u v is the
+    supremum of lengths of common List.Sublist witnesses of u, v : List (Fin 4);
+    expectedLCS4 n is the exact uniform average of lcsLen over (Fin n -> Fin 4) x
+    (Fin n -> Fin 4) divided by 4^(2*n); and chvatalSankoff4 is defined as
+    sSup ((fun n => expectedLCS4 n / n) '' Set.Ici 1), which tendsto_chvatalSankoff4
+    proves equals lim_{n -> inf} expectedLCS4 n / n via Fekete's superadditive lemma.
+    An external verification harness (Fidelity.lean, not bundled in this package) verifies
+    that lcsLen equals the standard head-recursive dynamic-programming LCS function dpLCS
+    for all u, v : List (Fin 4), verifies exact small values including expectedLCS4 1 = 1/4
+    and non-degeneracy 1/4 <= chvatalSankoff4 <= 83/120, and checks the exact rational
+    comparisons 83/120 < 6917/10000 < 708236/1000000 < 77291/100000.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Anthropic Claude (claude-opus-5-6; separate-context pre-submission hostile audits; note: claude-opus-5-6 was also consulted during Phase-1 planning and Round 2 consulted the Round 1 report, so audits are separate contexts rather than cross-family independent)"
+  notes: >-
+    Release v1.0.0 (no independent external human peer review completed prior to
+    submission). Anders Houlberg directed the
+    project, supervised the workflow, and reviewed theorem statements and artifacts.
+    Pre-submission verification consists of: (1) a single unbroken clean-project-build
+    Lean 4.36.0 multi-kernel run across three distinct kernel implementations
+    (Lean 4.36.0 / leanchecker --fresh / local unsandboxed macOS lake comparator,
+    nanoda_bin on the full solution.ndjson export, and con-ron --verified --jobs=2 on the
+    exact same solution.ndjson export), strict axiom check, external Fidelity.lean checks,
+    and 6/6 unconfounded adversarial negative controls (note: the submitted comparator.json sets enable_nanoda: true, while local macOS
+    verification ran lake comparator without enable_nanoda and replayed the exact same
+    solution.ndjson through nanoda_bin directly); and (2) separate-context hostile audits
+    by claude-opus-5-6 (Round 1 confirmed 0 mathematical/proof/certificate flaws and
+    flagged split verification transcripts, premature review wording, and a confounded
+    V_min negative control, all fixed prior to the unbroken clean verification run; Round 2
+    returned 0 BLOCKER, 0 MAJOR, 2 MINOR attribution items m1/m2, both applied in v1.0.0
+    with all 52 Lean files kept 100% byte-identical to audited RC1). Palomar's own Linux
+    x86_64 sandboxed mechanical verification and automated editorial review are separate
+    from these local checks.
+
+alignment:
+  namespace: "ChvatalSankoff31b"
+  statements:
+    - source: "Fekete convergence lim_{n -> inf} E[LCS(X_n, Y_n)] / n = C_31b"
+      lean: "ChvatalSankoff31b.tendsto_chvatalSankoff4"
+      module: "Solution"
+      status: "proved"
+    - source: "Upper bound C_31b <= 83/120 (0.691666... < 0.708236) on the four-letter Chvatal-Sankoff constant"
+      lean: "ChvatalSankoff31b.chvatalSankoff4_le_83_120"
+      module: "Solution"
+      status: "proved"
+    - source: "Uniform finite-n upper bound E[LCS(X_n, Y_n)] <= (83/120) * n for all n >= 1"
+      lean: "ChvatalSankoff31b.expectedLCS4_le_83_120"
+      module: "Solution"
+      status: "proved"

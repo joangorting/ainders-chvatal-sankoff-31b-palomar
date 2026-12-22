@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ChvatalSankoff31b.tendsto_chvatalSankoff4",
+    "ChvatalSankoff31b.chvatalSankoff4_le_83_120",
+    "ChvatalSankoff31b.expectedLCS4_le_83_120"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

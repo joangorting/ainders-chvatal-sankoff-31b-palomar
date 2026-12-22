@@ -1,0 +1,28 @@
+name = "chvatal_sankoff_31b_palomar"
+version = "0.1.0"
+description = "Machine-checked Lean 4.36.0 upper bound 83/120 on the four-letter Chvatal-Sankoff constant C_31b"
+license = "MIT"
+keywords = ["math", "combinatorics", "longest-common-subsequence", "chvatal-sankoff", "transfer-matrix"]
+defaultTargets = ["ChvatalSankoff31b", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "ChvatalSankoff31b"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
