@@ -9,8 +9,10 @@ project:
     upper bound chvatalSankoff4 <= 83/120 (0.691666... < 0.708236), and the uniform
     finite-n upper bound expectedLCS4 n <= (83/120) * n for all n >= 1 for the four-letter
     (DNA) Chvatal-Sankoff constant C_31b (teorth/optimizationproblems constant 31b).
-    Formalizes from first principles the snoc LCS dynamic-programming recurrence,
-    0^4-prefix padding, Fekete's superadditive limit theorem, the S_4-equivariant reduced
+    Proves the snoc LCS dynamic-programming recurrence, 0^4-prefix padding, and
+    superadditivity of the expected LCS length, applies Mathlib's
+    Subadditive.tendsto_lim to its negation, and identifies the resulting limit with
+    the defining supremum; formalizes the S_4-equivariant reduced
     single-step mask-closed automaton S**^{red}_{4,3} (adapting Kirschenman, Sonny, and
     Frazier's leading-1s dead-letter boundary quotient), a
     direct covering invariant with leading-1s dead-letter slots and DOWN-phase mask
@@ -213,7 +215,7 @@ review:
   reviewers:
     - "Anthropic Claude (claude-opus-5-6; separate-context pre-submission hostile audits; note: claude-opus-5-6 was also consulted during Phase-1 planning and Round 2 consulted the Round 1 report, so audits are separate contexts rather than cross-family independent)"
   notes: >-
-    Release v1.0.0 (no independent external human peer review completed prior to
+    Release v1.0.1 (no independent external human peer review completed prior to
     submission). Anders Houlberg directed the
     project, supervised the workflow, and reviewed theorem statements and artifacts.
     Pre-submission verification consists of: (1) a single unbroken clean-project-build
@@ -227,8 +229,9 @@ review:
     by claude-opus-5-6 (Round 1 confirmed 0 mathematical/proof/certificate flaws and
     flagged split verification transcripts, premature review wording, and a confounded
     V_min negative control, all fixed prior to the unbroken clean verification run; Round 2
-    returned 0 BLOCKER, 0 MAJOR, 2 MINOR attribution items m1/m2, both applied in v1.0.0
-    with all 52 Lean files kept 100% byte-identical to audited RC1). Palomar's own Linux
+    returned 0 BLOCKER, 0 MAJOR, 2 MINOR attribution items m1/m2, both applied in v1.0.0; v1.0.1 clarifies the use of Mathlib's
+    Subadditive.tendsto_lim in the Fekete convergence description, keeping all 52 Lean
+    files 100% byte-identical to audited RC1). Palomar's own Linux
     x86_64 sandboxed mechanical verification and automated editorial review are separate
     from these local checks.
 
